@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { AppWindow } from 'lucide-react';
 
 export const APP_ICONS = {
-  ai: '/assets/aistudio/42552__1__02685d32.png',
-  browser: '/assets/aistudio/file_00000000548c8210ad3efa31704d1191_b0b9b55d.png',
-  files: '/assets/aistudio/file_0000000019ac81f483eade32062a65bd_18738937.png',
+  ai: './assets/aistudio/42552__1__02685d32.png',
+  browser: './assets/aistudio/file_00000000548c8210ad3efa31704d1191_b0b9b55d.png',
+  files: './assets/aistudio/file_0000000019ac81f483eade32062a65bd_18738937.png',
 } as const;
 
 export type AppIconVariant = keyof typeof APP_ICONS;

@@ -5,7 +5,7 @@ interface BrandLogoProps {
   alt?: string;
 }
 
-const LOGO_SRC = '/assets/aistudio/file_00000000c1408210af6b86b696622540_74a6f60b.png';
+const LOGO_SRC = './assets/aistudio/file_00000000c1408210af6b86b696622540_74a6f60b.png';
 
 export function BrandLogo({ className = 'w-9 h-9', alt = 'ZIORDR Studio logo' }: BrandLogoProps) {
   const [failed, setFailed] = useState(false);

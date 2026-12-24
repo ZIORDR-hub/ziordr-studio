@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-display {
+    font-family: 'Unbounded', 'Manrope', system-ui, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Unified calm 60 FPS easing token */
+:root {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lightweight static ambient mesh backdrop (zero per-frame blur repaint on mobile) */
+.ambient-mesh {
+  background:
+    radial-gradient(60% 45% at 12% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 70%),
+    radial-gradient(50% 45% at 88% 28%, rgba(59, 130, 246, 0.12) 0%, transparent 72%),
+    radial-gradient(55% 40% at 45% 92%, rgba(14, 165, 233, 0.1) 0%, transparent 72%);
+}
+
+.dark .ambient-mesh {
+  background:
+    radial-gradient(58% 44% at 12% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 70%),
+    radial-gradient(48% 44% at 88% 28%, rgba(37, 99, 235, 0.14) 0%, transparent 72%),
+    radial-gradient(55% 42% at 48% 95%, rgba(99, 102, 241, 0.1) 0%, transparent 72%);
+}
+
+/* Subtle static spatial grid accent for hero */
+.hero-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 30%, black 10%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 30%, black 10%, transparent 82%);
+}
+
+.dark .hero-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(147, 197, 253, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 253, 0.06) 1px, transparent 1px);
+}
+
+/* Clean, mobile-light frosted glass surface */
+.glass-surface {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 28px -18px rgba(15, 23, 42, 0.14);
+}
+
+.dark .glass-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(13, 18, 30, 0.78) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 34px -20px rgba(0, 0, 0, 0.72);
+}
+
+.glass-surface-hover {
+  transition:
+    transform var(--transition-smooth),
+    border-color var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.glass-surface-hover:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(59, 130, 246, 0.34);
+}
+
+.dark .glass-surface-hover:hover {
+  border-color: rgba(96, 165, 250, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 16px 40px -22px rgba(37, 99, 235, 0.28);
+}
+
+/* Crisp static luminous border for ORETM Files Conductor (lightweight on mobile GPU) */
+.conductor-frame {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.75) 0%,
+    rgba(59, 130, 246, 0.55) 45%,
+    rgba(99, 102, 241, 0.65) 100%
+  );
+  transition: box-shadow var(--transition-smooth), transform var(--transition-smooth);
+  box-shadow: 0 18px 44px -24px rgba(14, 165, 233, 0.35);
+}
+
+.conductor-frame:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 22px 50px -22px rgba(14, 165, 233, 0.45);
+}
+
+/* Subtle glossy diagonal light reflection sweep for 3D icon frames */
+.icon-specular-sheen {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.06) 36%,
+    transparent 55%
+  );
+}
+
+/* Unified smooth transitions for interactive controls */
+.smooth-control {
+  transition:
+    background-color var(--transition-smooth),
+    color var(--transition-smooth),
+    border-color var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    transform var(--transition-smooth),
+    opacity var(--transition-smooth);
+}
+
+/* Calm 60 FPS scroll reveal (minimal travel, no jitter) */
+.reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.3s var(--ease-smooth),
+    transform 0.3s var(--ease-smooth);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .glass-surface-hover:hover,
+  .conductor-frame:hover {
+    transform: none;
+  }
+  .smooth-control {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}

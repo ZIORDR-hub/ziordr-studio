@@ -1,0 +1,6 @@
+{
+  "name": "ZIORDR Studio",
+  "description": "Официальный сайт инди-студии ZIORDR Studio: ORETM AI с игрой Freiberg Quest, браузер ORETM и анонс файлового менеджера ORETM Files Conductor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

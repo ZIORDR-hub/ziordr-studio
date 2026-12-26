@@ -14,14 +14,27 @@ import {
 } from 'lucide-react';
 import { AppIconFrame } from './AppIconFrame';
 import { Reveal } from './Reveal';
+import { SnowCap } from './SnowCap';
 import type { TranslationContent } from '../data/content';
+import { APK_LINK_REL, getSafeApkUrl } from '../utils/security';
 
 interface FlagshipShowcaseProps {
   t: TranslationContent;
   onDownloadClick: (productName: string) => void;
+  snowEnabled: boolean;
+  snowLevel: number;
+  snowShakeSignal: number;
+  shakeSnowHint: string;
 }
 
-export function FlagshipShowcase({ t, onDownloadClick }: FlagshipShowcaseProps) {
+export function FlagshipShowcase({
+  t,
+  onDownloadClick,
+  snowEnabled,
+  snowLevel,
+  snowShakeSignal,
+  shakeSnowHint,
+}: FlagshipShowcaseProps) {
   const [guideOpen, setGuideOpen] = useState(true);
   const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({});
   const [activePackId, setActivePackId] = useState(t.products.browser.iconPacks[0]?.id ?? 'oneui8');
@@ -47,7 +60,10 @@ export function FlagshipShowcase({ t, onDownloadClick }: FlagshipShowcaseProps) 
   ];
 
   return (
-    <section id="apps" className="py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/[0.08]">
+    <section
+      id="apps"
+      className="scroll-mt-20 py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/[0.08]"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl">
@@ -60,13 +76,22 @@ export function FlagshipShowcase({ t, onDownloadClick }: FlagshipShowcaseProps) 
           </div>
         </Reveal>
 
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 gap-6 lg:gap-8 lg:grid-cols-2 items-stretch">
+        <div
+          id="download"
+          className="scroll-mt-24 mt-10 sm:mt-12 grid grid-cols-1 gap-6 lg:gap-8 lg:grid-cols-2 items-stretch"
+        >
           {/* Card 1: ORETM AI */}
           <Reveal className="flex">
             <article
               id="card-ai"
-              className="glass-surface glass-surface-hover flex w-full flex-col rounded-3xl p-6 sm:p-8"
+              className="glass-surface glass-surface-hover relative overflow-hidden scroll-mt-24 flex w-full flex-col rounded-3xl p-6 sm:p-8"
             >
+              <SnowCap
+                enabled={snowEnabled}
+                level={snowLevel}
+                shakeSignal={snowShakeSignal}
+                title={shakeSnowHint}
+              />
               {/* Unified header row matching Browser & Files Conductor */}
               <div className="flex items-center gap-4 sm:gap-5 min-h-[76px]">
                 <AppIconFrame
@@ -144,16 +169,25 @@ export function FlagshipShowcase({ t, onDownloadClick }: FlagshipShowcaseProps) 
               {/* Aligned bottom download footer */}
               <div className="mt-auto pt-7">
                 <div className="border-t border-slate-200/75 dark:border-white/[0.08] pt-6">
-                  <a
-                    href={t.products.ai.href}
-                    download
-                    rel="noopener noreferrer"
-                    onClick={() => onDownloadClick(t.products.ai.name)}
-                    className="smooth-control inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                  >
-                    <Download className="h-4 w-4 shrink-0" />
-                    <span>{t.products.ai.downloadBtn}</span>
-                  </a>
+                  <div className="relative overflow-hidden rounded-xl">
+                    <SnowCap
+                      enabled={snowEnabled}
+                      level={snowLevel}
+                      variant="button"
+                      shakeSignal={snowShakeSignal}
+                      title={shakeSnowHint}
+                    />
+                    <a
+                      href={getSafeApkUrl(t.products.ai.href)}
+                      download
+                      rel={APK_LINK_REL}
+                      onClick={() => onDownloadClick(t.products.ai.name)}
+                      className="smooth-control inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                    >
+                      <Download className="h-4 w-4 shrink-0" />
+                      <span>{t.products.ai.downloadBtn}</span>
+                    </a>
+                  </div>
 
                   {/* Interactive 3-step Android install guide */}
                   <div className="mt-4">
@@ -231,8 +265,14 @@ export function FlagshipShowcase({ t, onDownloadClick }: FlagshipShowcaseProps) 
           <Reveal className="flex">
             <article
               id="card-browser"
-              className="glass-surface glass-surface-hover flex w-full flex-col rounded-3xl p-6 sm:p-8"
+              className="glass-surface glass-surface-hover relative overflow-hidden scroll-mt-24 flex w-full flex-col rounded-3xl p-6 sm:p-8"
             >
+              <SnowCap
+                enabled={snowEnabled}
+                level={snowLevel}
+                shakeSignal={snowShakeSignal}
+                title={shakeSnowHint}
+              />
               {/* Unified header row matching AI & Files Conductor */}
               <div className="flex items-center gap-4 sm:gap-5 min-h-[76px]">
                 <AppIconFrame
@@ -343,16 +383,25 @@ export function FlagshipShowcase({ t, onDownloadClick }: FlagshipShowcaseProps) 
               {/* Aligned bottom download footer */}
               <div className="mt-auto pt-7">
                 <div className="border-t border-slate-200/75 dark:border-white/[0.08] pt-6">
-                  <a
-                    href={t.products.browser.href}
-                    download
-                    rel="noopener noreferrer"
-                    onClick={() => onDownloadClick(t.products.browser.name)}
-                    className="smooth-control inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-slate-950 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                  >
-                    <Download className="h-4 w-4 shrink-0" />
-                    <span>{t.products.browser.downloadBtn}</span>
-                  </a>
+                  <div className="relative overflow-hidden rounded-xl">
+                    <SnowCap
+                      enabled={snowEnabled}
+                      level={snowLevel}
+                      variant="button"
+                      shakeSignal={snowShakeSignal}
+                      title={shakeSnowHint}
+                    />
+                    <a
+                      href={getSafeApkUrl(t.products.browser.href)}
+                      download
+                      rel={APK_LINK_REL}
+                      onClick={() => onDownloadClick(t.products.browser.name)}
+                      className="smooth-control inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-slate-950 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                    >
+                      <Download className="h-4 w-4 shrink-0" />
+                      <span>{t.products.browser.downloadBtn}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </article>

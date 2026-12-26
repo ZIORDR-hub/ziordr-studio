@@ -7,7 +7,7 @@ interface BrandLogoProps {
 
 const LOGO_SRC = './assets/aistudio/file_00000000c1408210af6b86b696622540_74a6f60b.png';
 
-export function BrandLogo({ className = 'w-9 h-9', alt = 'ZIORDR Studio logo' }: BrandLogoProps) {
+export function BrandLogo({ className = 'w-9 h-9', alt = '' }: BrandLogoProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -16,7 +16,7 @@ export function BrandLogo({ className = 'w-9 h-9', alt = 'ZIORDR Studio logo' }:
         viewBox="0 0 64 64"
         fill="none"
         className={className}
-        aria-label={alt}
+        aria-label={alt || 'ZIORDR Studio'}
         role="img"
       >
         <path
@@ -44,9 +44,8 @@ export function BrandLogo({ className = 'w-9 h-9', alt = 'ZIORDR Studio logo' }:
     <img
       src={LOGO_SRC}
       alt={alt}
-      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className={`${className} object-contain select-none invert mix-blend-multiply dark:invert-0 dark:mix-blend-screen transition-[filter] duration-200`}
+      className={`${className} block object-contain select-none invert mix-blend-multiply dark:invert-0 dark:mix-blend-screen transition-[filter] duration-200`}
     />
   );
 }

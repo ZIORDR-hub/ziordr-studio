@@ -1,13 +1,26 @@
 import { useState } from 'react';
-import { ArrowUpRight, Github, Infinity as InfinityIcon, Send, Video } from 'lucide-react';
+import { ArrowUpRight, Github, Infinity as InfinityIcon, Send } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { SnowCap } from './SnowCap';
 import type { ProductFilter, TranslationContent } from '../data/content';
+import { triggerHaptic } from '../utils/haptics';
+import { EXTERNAL_LINK_REL, getSafeExternalUrl } from '../utils/security';
 
 interface StudioAndChangelogProps {
   t: TranslationContent;
+  snowEnabled?: boolean;
+  snowLevel?: number;
+  snowShakeSignal?: number;
+  shakeSnowHint?: string;
 }
 
-export function StudioAndChangelog({ t }: StudioAndChangelogProps) {
+export function StudioAndChangelog({
+  t,
+  snowEnabled = false,
+  snowLevel = 0,
+  snowShakeSignal = 0,
+  shakeSnowHint = 'Shake off snow',
+}: StudioAndChangelogProps) {
   const [filter, setFilter] = useState<ProductFilter>('all');
 
   const visibleItems =
@@ -20,7 +33,7 @@ export function StudioAndChangelog({ t }: StudioAndChangelogProps) {
       {/* Changelog section */}
       <section
         id="updates"
-        className="py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/[0.08]"
+        className="scroll-mt-20 py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/[0.08]"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -45,10 +58,13 @@ export function StudioAndChangelog({ t }: StudioAndChangelogProps) {
                     <button
                       key={f.id}
                       type="button"
-                      onClick={() => setFilter(f.id)}
-                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      onClick={() => {
+                        triggerHaptic(8);
+                        setFilter(f.id);
+                      }}
+                      className={`smooth-control px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer ${
                         active
-                          ? 'bg-blue-600 text-white shadow-sm'
+                          ? 'theme-accent-bg bg-blue-600 text-white shadow-sm'
                           : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
                       }`}
                     >
@@ -59,7 +75,7 @@ export function StudioAndChangelog({ t }: StudioAndChangelogProps) {
               </div>
             </div>
 
-            <div className="glass-surface mt-10 rounded-[24px] px-5 sm:px-8 divide-y divide-slate-200/75 dark:divide-white/[0.08]">
+            <div className="glass-surface mt-10 rounded-3xl px-5 sm:px-8 divide-y divide-slate-200/75 dark:divide-white/[0.08]">
               {visibleItems.map((entry) => (
                 <article
                   key={entry.id}
@@ -99,8 +115,8 @@ export function StudioAndChangelog({ t }: StudioAndChangelogProps) {
         </div>
       </section>
 
-      {/* About ZIORDR Studio + Forever Support Badge + Socials */}
-      <section id="about" className="py-16 sm:py-24">
+      {/* About ZIORDR Studio + Forever Support Badge + Socials (Telegram & GitHub only — TikTok removed) */}
+      <section id="about" className="scroll-mt-20 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
@@ -133,7 +149,7 @@ export function StudioAndChangelog({ t }: StudioAndChangelogProps) {
                 </div>
               </div>
 
-              {/* Social links column */}
+              {/* Community links column: Telegram @ziordr_studio + GitHub */}
               <div className="lg:col-span-5">
                 <h3 className="text-lg font-semibold text-slate-950 dark:text-white">
                   {t.studio.socialsTitle}
@@ -142,39 +158,47 @@ export function StudioAndChangelog({ t }: StudioAndChangelogProps) {
                   {t.studio.socialsSub}
                 </p>
 
-                <div className="mt-6 space-y-3">
+                <div className="mt-6 space-y-4">
                   {t.studio.socials.map((soc) => {
-                    const Icon =
-                      soc.id === 'telegram' ? Send : soc.id === 'github' ? Github : Video;
+                    const Icon = soc.id === 'telegram' ? Send : Github;
 
                     return (
-                      <a
-                        key={soc.id}
-                        href={soc.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="glass-surface glass-surface-hover group flex items-start justify-between gap-4 rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                      >
-                        <div className="flex items-start gap-3.5 min-w-0">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-200/70 text-slate-900 group-hover:bg-blue-600 group-hover:text-white dark:bg-white/[0.08] dark:text-white dark:group-hover:bg-sky-500 transition-colors">
-                            <Icon className="h-4 w-4" />
-                          </div>
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-baseline gap-x-2">
-                              <span className="text-sm font-semibold text-slate-950 dark:text-white">
-                                {soc.name}
-                              </span>
-                              <span className="font-mono-tech text-xs text-blue-700 dark:text-sky-300">
-                                {soc.handle}
-                              </span>
+                      <div key={soc.id} className="relative overflow-hidden rounded-2xl">
+                        <SnowCap
+                          enabled={snowEnabled}
+                          level={snowLevel}
+                          variant="compact"
+                          shakeSignal={snowShakeSignal}
+                          title={shakeSnowHint}
+                        />
+                        <a
+                          href={getSafeExternalUrl(soc.href)}
+                          target="_blank"
+                          rel={EXTERNAL_LINK_REL}
+                          onClick={() => triggerHaptic(10)}
+                          className="glass-surface glass-surface-hover group flex items-start justify-between gap-4 rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                        >
+                          <div className="flex items-start gap-3.5 min-w-0">
+                            <div className="smooth-control flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-200/70 text-slate-900 group-hover:bg-blue-600 group-hover:text-white dark:bg-white/[0.08] dark:text-white dark:group-hover:bg-sky-500">
+                              <Icon className="h-4 w-4" />
                             </div>
-                            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                              {soc.desc}
-                            </p>
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-baseline gap-x-2">
+                                <span className="text-sm font-semibold text-slate-950 dark:text-white">
+                                  {soc.name}
+                                </span>
+                                <span className="font-mono-tech text-xs text-blue-700 dark:text-sky-300">
+                                  {soc.handle}
+                                </span>
+                              </div>
+                              <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                                {soc.desc}
+                              </p>
+                            </div>
                           </div>
-                        </div>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-sky-300 transition-colors mt-1" />
-                      </a>
+                          <ArrowUpRight className="smooth-control h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-sky-300 mt-1" />
+                        </a>
+                      </div>
                     );
                   })}
                 </div>

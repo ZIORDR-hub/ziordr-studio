@@ -1,24 +1,37 @@
 import { ArrowDownRight, Download, Radio } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { AppIconFrame } from './AppIconFrame';
+import { SnowCap } from './SnowCap';
 import type { TranslationContent } from '../data/content';
+import { APK_LINK_REL, getSafeApkUrl } from '../utils/security';
 
 interface HeroSectionProps {
   t: TranslationContent;
   onDownloadClick: (productName: string) => void;
+  snowEnabled: boolean;
+  snowLevel: number;
+  snowShakeSignal: number;
+  shakeSnowHint: string;
 }
 
-export function HeroSection({ t, onDownloadClick }: HeroSectionProps) {
+export function HeroSection({
+  t,
+  onDownloadClick,
+  snowEnabled,
+  snowLevel,
+  snowShakeSignal,
+  shakeSnowHint,
+}: HeroSectionProps) {
   const dockItems = [
     { variant: 'ai' as const, name: t.products.ai.name, meta: t.products.ai.version, href: '#card-ai' },
     { variant: 'browser' as const, name: t.products.browser.name, meta: t.products.browser.version, href: '#card-browser' },
-    { variant: 'files' as const, name: 'Files', meta: 'Soon', href: '#files-conductor' },
+    { variant: 'files' as const, name: 'Files', meta: 'v1.0', href: '#files-conductor' },
   ];
 
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-slate-200/70 dark:border-white/[0.08] pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24"
+      className="relative overflow-hidden border-b border-slate-200/70 dark:border-white/[0.08] pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20"
     >
       {/* Subtle static background grid accent */}
       <div className="hero-grid-subtle pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -41,27 +54,45 @@ export function HeroSection({ t, onDownloadClick }: HeroSectionProps) {
 
             {/* Primary download actions */}
             <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
-              <a
-                href={t.products.ai.href}
-                download
-                rel="noopener noreferrer"
-                onClick={() => onDownloadClick(t.products.ai.name)}
-                className="smooth-control inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 active:scale-[0.99] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-              >
-                <Download className="h-4 w-4 shrink-0" />
-                <span>{t.hero.ctaAi}</span>
-              </a>
+              <div className="relative inline-flex w-full sm:w-auto overflow-hidden rounded-xl">
+                <SnowCap
+                  enabled={snowEnabled}
+                  level={snowLevel}
+                  variant="button"
+                  shakeSignal={snowShakeSignal}
+                  title={shakeSnowHint}
+                />
+                <a
+                  href={getSafeApkUrl(t.products.ai.href)}
+                  download
+                  rel={APK_LINK_REL}
+                  onClick={() => onDownloadClick(t.products.ai.name)}
+                  className="theme-accent-bg smooth-control inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 active:scale-[0.99] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  <Download className="h-4 w-4 shrink-0" />
+                  <span>{t.hero.ctaAi}</span>
+                </a>
+              </div>
 
-              <a
-                href={t.products.browser.href}
-                download
-                rel="noopener noreferrer"
-                onClick={() => onDownloadClick(t.products.browser.name)}
-                className="glass-surface smooth-control inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-semibold text-slate-900 dark:text-white hover:border-sky-400/50 active:scale-[0.99] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-              >
-                <Download className="h-4 w-4 shrink-0" />
-                <span>{t.hero.ctaBrowser}</span>
-              </a>
+              <div className="relative inline-flex w-full sm:w-auto overflow-hidden rounded-xl">
+                <SnowCap
+                  enabled={snowEnabled}
+                  level={snowLevel}
+                  variant="button"
+                  shakeSignal={snowShakeSignal}
+                  title={shakeSnowHint}
+                />
+                <a
+                  href={getSafeApkUrl(t.products.browser.href)}
+                  download
+                  rel={APK_LINK_REL}
+                  onClick={() => onDownloadClick(t.products.browser.name)}
+                  className="glass-surface smooth-control inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-semibold text-slate-900 dark:text-white hover:border-sky-400/50 active:scale-[0.99] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  <Download className="h-4 w-4 shrink-0" />
+                  <span>{t.hero.ctaBrowser}</span>
+                </a>
+              </div>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
@@ -77,12 +108,18 @@ export function HeroSection({ t, onDownloadClick }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right ecosystem glass dock: ZIORDR logo + 3 official 3D app icons */}
+          {/* Right ecosystem glass dock: centered circular ZIORDR logo + 3 official 3D app icons */}
           <div className="lg:col-span-5">
-            <div className="glass-surface rounded-3xl p-6 sm:p-8">
-              <div className="flex flex-col items-center">
-                <div className="flex h-24 w-24 items-center justify-center rounded-full border border-slate-300/60 bg-white/75 dark:border-white/12 dark:bg-[#06080E]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]">
-                  <BrandLogo className="h-16 w-16" alt="ZIORDR Studio emblem" />
+            <div className="glass-surface relative overflow-hidden rounded-3xl px-6 pt-9 pb-7 sm:px-8 sm:pt-10 sm:pb-8">
+              <SnowCap
+                enabled={snowEnabled}
+                level={snowLevel}
+                shakeSignal={snowShakeSignal}
+                title={shakeSnowHint}
+              />
+              <div className="flex flex-col items-center justify-center text-center">
+                <div className="relative z-10 flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-slate-300/65 bg-white/85 p-3 dark:border-white/15 dark:bg-[#06080E]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+                  <BrandLogo className="h-14 w-14 mx-auto" alt="ZIORDR Studio" />
                 </div>
 
                 <div className="mt-4 font-display text-sm font-semibold tracking-tight text-slate-900 dark:text-white">
@@ -144,7 +181,7 @@ export function HeroSection({ t, onDownloadClick }: HeroSectionProps) {
                     <span>{t.hero.bannerSignalLabel}</span>
                   </div>
                   <div className="font-mono-tech text-[11px] text-sky-100/70 whitespace-nowrap">
-                    ORETM v3.4 / v4.1
+                    ORETM v3.4 / v4.2 / v1.0
                   </div>
                 </div>
               </div>

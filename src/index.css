@@ -5,6 +5,19 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+  }
+
+  html[data-font-size='sm'] {
+    font-size: 14.5px;
+  }
+
+  html[data-font-size='md'] {
+    font-size: 16px;
+  }
+
+  html[data-font-size='lg'] {
+    font-size: 17.5px;
   }
 
   .font-display {
@@ -17,13 +30,55 @@
   }
 }
 
-/* Unified calm 60 FPS easing token */
+/* Unified calm 60 FPS easing tokens */
 :root {
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --transition-smooth: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --canvas-bg: #F3F5FA;
+  --canvas-ink: #0B0F18;
+  --accent-primary: #2563EB;
+  --accent-glow: rgba(56, 189, 248, 0.35);
+  --accent-border-hover: rgba(59, 130, 246, 0.36);
 }
 
-/* Lightweight static ambient mesh backdrop (zero per-frame blur repaint on mobile) */
+html[data-theme='obsidian'] {
+  --canvas-bg: #05060A;
+  --canvas-ink: #F4F7FC;
+  --accent-primary: #2563EB;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --accent-border-hover: rgba(96, 165, 250, 0.38);
+}
+
+html[data-theme='light'] {
+  --canvas-bg: #F3F5FA;
+  --canvas-ink: #0B0F18;
+  --accent-primary: #2563EB;
+  --accent-glow: rgba(59, 130, 246, 0.2);
+  --accent-border-hover: rgba(37, 99, 235, 0.34);
+}
+
+html[data-theme='winter'] {
+  --canvas-bg: #061217;
+  --canvas-ink: #F4FAF7;
+  --accent-primary: #10B981;
+  --accent-glow: rgba(251, 191, 36, 0.34);
+  --accent-border-hover: rgba(52, 211, 153, 0.48);
+}
+
+html[data-theme='petronas'] {
+  --canvas-bg: #040D0E;
+  --canvas-ink: #EEFBF9;
+  --accent-primary: #00A19B;
+  --accent-glow: rgba(0, 210, 190, 0.36);
+  --accent-border-hover: rgba(0, 210, 190, 0.5);
+}
+
+body {
+  background-color: var(--canvas-bg);
+  color: var(--canvas-ink);
+}
+
+/* Lightweight static ambient mesh backdrop (zero per-frame blur repaint) */
 .ambient-mesh {
   background:
     radial-gradient(60% 45% at 12% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 70%),
@@ -31,11 +86,25 @@
     radial-gradient(55% 40% at 45% 92%, rgba(14, 165, 233, 0.1) 0%, transparent 72%);
 }
 
-.dark .ambient-mesh {
+html[data-theme='obsidian'] .ambient-mesh {
   background:
     radial-gradient(58% 44% at 12% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 70%),
     radial-gradient(48% 44% at 88% 28%, rgba(37, 99, 235, 0.14) 0%, transparent 72%),
     radial-gradient(55% 42% at 48% 95%, rgba(99, 102, 241, 0.1) 0%, transparent 72%);
+}
+
+html[data-theme='winter'] .ambient-mesh {
+  background:
+    radial-gradient(58% 44% at 14% 0%, rgba(16, 185, 129, 0.22) 0%, transparent 70%),
+    radial-gradient(46% 42% at 88% 20%, rgba(251, 191, 36, 0.18) 0%, transparent 70%),
+    radial-gradient(55% 44% at 50% 96%, rgba(5, 150, 105, 0.18) 0%, transparent 74%);
+}
+
+html[data-theme='petronas'] .ambient-mesh {
+  background:
+    radial-gradient(60% 44% at 12% 0%, rgba(0, 210, 190, 0.2) 0%, transparent 70%),
+    radial-gradient(48% 44% at 88% 26%, rgba(0, 161, 155, 0.18) 0%, transparent 72%),
+    radial-gradient(56% 42% at 48% 95%, rgba(20, 184, 166, 0.12) 0%, transparent 74%);
 }
 
 /* Subtle static spatial grid accent for hero */
@@ -54,14 +123,26 @@
     linear-gradient(to bottom, rgba(147, 197, 253, 0.06) 1px, transparent 1px);
 }
 
+html[data-theme='winter'] .hero-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(251, 191, 36, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 211, 153, 0.07) 1px, transparent 1px);
+}
+
+html[data-theme='petronas'] .hero-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(0, 210, 190, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 210, 190, 0.08) 1px, transparent 1px);
+}
+
 /* Clean, mobile-light frosted glass surface */
 .glass-surface {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.86);
   border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
     0 8px 28px -18px rgba(15, 23, 42, 0.14);
 }
 
@@ -69,12 +150,39 @@
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.05) 0%,
-    rgba(13, 18, 30, 0.78) 100%
+    rgba(13, 18, 30, 0.8) 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 12px 34px -20px rgba(0, 0, 0, 0.72);
+}
+
+html[data-theme='winter'] .glass-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 185, 129, 0.06) 0%,
+    rgba(8, 22, 26, 0.82) 100%
+  );
+  border: 1px solid rgba(251, 191, 36, 0.18);
+}
+
+html[data-theme='petronas'] .glass-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 210, 190, 0.055) 0%,
+    rgba(6, 18, 20, 0.84) 100%
+  );
+  border: 1px solid rgba(0, 210, 190, 0.18);
+}
+
+/* Festive golden-emerald glow when Winter Atmosphere is enabled */
+html.winter-atmosphere .glass-surface {
+  border-color: rgba(251, 191, 36, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(253, 224, 71, 0.22),
+    0 12px 36px -22px rgba(16, 185, 129, 0.42),
+    0 0 0 1px rgba(16, 185, 129, 0.1);
 }
 
 .glass-surface-hover {
@@ -86,24 +194,20 @@
 
 .glass-surface-hover:hover {
   transform: translate3d(0, -2px, 0);
-  border-color: rgba(59, 130, 246, 0.34);
-}
-
-.dark .glass-surface-hover:hover {
-  border-color: rgba(96, 165, 250, 0.36);
+  border-color: var(--accent-border-hover);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 16px 40px -22px rgba(37, 99, 235, 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 16px 38px -22px var(--accent-glow);
 }
 
-/* Crisp static luminous border for ORETM Files Conductor (lightweight on mobile GPU) */
+/* Crisp static luminous border for ORETM Files Conductor */
 .conductor-frame {
   position: relative;
   border-radius: 1.5rem;
   padding: 1.5px;
   background: linear-gradient(
     135deg,
-    rgba(56, 189, 248, 0.75) 0%,
+    rgba(56, 189, 248, 0.78) 0%,
     rgba(59, 130, 246, 0.55) 45%,
     rgba(99, 102, 241, 0.65) 100%
   );
@@ -111,9 +215,43 @@
   box-shadow: 0 18px 44px -24px rgba(14, 165, 233, 0.35);
 }
 
+html[data-theme='winter'] .conductor-frame,
+html.winter-atmosphere .conductor-frame {
+  background: linear-gradient(
+    135deg,
+    rgba(251, 191, 36, 0.85) 0%,
+    rgba(16, 185, 129, 0.8) 50%,
+    rgba(52, 211, 153, 0.7) 100%
+  );
+  box-shadow: 0 18px 44px -24px rgba(16, 185, 129, 0.42);
+}
+
+html[data-theme='petronas'] .conductor-frame {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 210, 190, 0.92) 0%,
+    rgba(0, 161, 155, 0.75) 55%,
+    rgba(148, 163, 184, 0.65) 100%
+  );
+  box-shadow: 0 18px 44px -24px rgba(0, 210, 190, 0.45);
+}
+
 .conductor-frame:hover {
   transform: translate3d(0, -2px, 0);
-  box-shadow: 0 22px 50px -22px rgba(14, 165, 233, 0.45);
+}
+
+/* Accent text/button theme overrides for Winter & Petronas */
+html[data-theme='winter'] .theme-accent-bg {
+  background-color: #059669;
+}
+html[data-theme='winter'] .theme-accent-bg:hover {
+  background-color: #10B981;
+}
+html[data-theme='petronas'] .theme-accent-bg {
+  background-color: #00A19B;
+}
+html[data-theme='petronas'] .theme-accent-bg:hover {
+  background-color: #00C2B5;
 }
 
 /* Subtle glossy diagonal light reflection sweep for 3D icon frames */
@@ -137,10 +275,10 @@
     opacity var(--transition-smooth);
 }
 
-/* Calm 60 FPS scroll reveal (minimal travel, no jitter) */
+/* Calm 60 FPS scroll reveal */
 .reveal-hidden {
   opacity: 0;
-  transform: translate3d(0, 10px, 0);
+  transform: translate3d(0, 12px, 0);
 }
 
 .reveal-visible {
@@ -149,6 +287,54 @@
   transition:
     opacity 0.3s var(--ease-smooth),
     transform 0.3s var(--ease-smooth);
+}
+
+/* Pure CSS compositor-only falling snow */
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -24px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 14px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 106vh, 0);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -16px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(226, 232, 240, 0.45) 70%, transparent 100%);
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+:root:not(.dark) .snowflake {
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.9) 0%, rgba(186, 230, 253, 0.5) 70%, transparent 100%);
+}
+
+/* Reduced / Lite animation preference */
+html[data-motion='reduced'] .reveal-hidden,
+html[data-motion='reduced'] .reveal-visible {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+html[data-motion='reduced'] .smooth-control,
+html[data-motion='reduced'] .glass-surface-hover,
+html[data-motion='reduced'] .conductor-frame {
+  transition-duration: 0.08s;
+}
+html[data-motion='reduced'] .glass-surface-hover:hover,
+html[data-motion='reduced'] .conductor-frame:hover {
+  transform: none;
+}
+html[data-motion='reduced'] .snowflake {
+  animation-duration: 28s !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -165,6 +351,9 @@
   .smooth-control {
     transition: none;
   }
+  .snowflake {
+    display: none;
+  }
   html {
     scroll-behavior: auto;
   }
@@ -172,4 +361,84 @@
 
 .text-balance {
   text-wrap: balance;
+}
+
+/* Instant tap feedback & GPU-accelerated mobile interaction */
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth horizontal world-news teletype ticker */
+@keyframes tickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 28s linear infinite;
+  will-change: transform;
+}
+
+html[data-motion='reduced'] .ticker-track,
+html[data-power-saver='true'] .ticker-track {
+  animation: none;
+}
+
+/* Delicate frosted snow dusting strictly inside rounded top border (4-7 px) */
+.snow-cap-smooth {
+  position: absolute;
+  z-index: 20;
+  cursor: pointer;
+  transform-origin: center top;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  pointer-events: auto;
+  transition:
+    opacity 0.4s var(--ease-smooth),
+    transform 0.55s var(--ease-smooth);
+  will-change: transform, opacity;
+}
+
+@keyframes snowCascadeOff {
+  0% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, 8px, 0) scaleY(0.1);
+    opacity: 0;
+  }
+}
+
+.snow-cap-cascade {
+  animation: snowCascadeOff 0.3s var(--ease-smooth) forwards;
+}
+
+/* Battery / data saver mode reduces backdrop-filter cost */
+html[data-power-saver='true'] .glass-surface {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
 }

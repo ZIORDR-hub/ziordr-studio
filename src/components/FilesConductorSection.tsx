@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  BellRing,
+  Download,
   Fingerprint,
   FolderArchive,
   FolderSearch,
@@ -10,20 +10,34 @@ import {
 } from 'lucide-react';
 import { AppIconFrame } from './AppIconFrame';
 import { Reveal } from './Reveal';
-import type { TranslationContent } from '../data/content';
+import { SnowCap } from './SnowCap';
+import { DOWNLOAD_LINKS, type TranslationContent } from '../data/content';
+import { APK_LINK_REL, getSafeApkUrl } from '../utils/security';
 
 interface FilesConductorSectionProps {
   t: TranslationContent;
-  onOpenTelegramModal: () => void;
+  onDownloadClick: (productName: string) => void;
+  onOpenTelegramModal?: () => void;
+  snowEnabled: boolean;
+  snowLevel: number;
+  snowShakeSignal: number;
+  shakeSnowHint: string;
 }
 
-export function FilesConductorSection({ t, onOpenTelegramModal }: FilesConductorSectionProps) {
+export function FilesConductorSection({
+  t,
+  onDownloadClick,
+  snowEnabled,
+  snowLevel,
+  snowShakeSignal,
+  shakeSnowHint,
+}: FilesConductorSectionProps) {
   const [selectedRow, setSelectedRow] = useState(0);
 
   return (
     <section
       id="files-conductor"
-      className="py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/[0.08]"
+      className="scroll-mt-20 py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/[0.08]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -34,8 +48,14 @@ export function FilesConductorSection({ t, onOpenTelegramModal }: FilesConductor
           </div>
 
           {/* Static lightweight luminous border card aligned with flagship padding */}
-          <div className="conductor-frame">
-            <div className="rounded-[calc(1.5rem-1.5px)] bg-white/95 backdrop-blur-md p-6 sm:p-8 lg:p-10 dark:bg-[#080C15]/92">
+          <div className="conductor-frame relative overflow-hidden">
+            <div className="relative overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-white/95 backdrop-blur-md p-6 sm:p-8 lg:p-10 dark:bg-[#080C15]/92">
+              <SnowCap
+                enabled={snowEnabled}
+                level={snowLevel}
+                shakeSignal={snowShakeSignal}
+                title={shakeSnowHint}
+              />
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-stretch">
                 {/* Left content column matching AI & Browser header anatomy */}
                 <div className="lg:col-span-7 flex flex-col">
@@ -85,14 +105,25 @@ export function FilesConductorSection({ t, onOpenTelegramModal }: FilesConductor
                   </div>
 
                   <div className="mt-auto pt-8">
-                    <button
-                      type="button"
-                      onClick={onOpenTelegramModal}
-                      className="smooth-control inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:from-sky-400 hover:to-blue-500 active:scale-[0.99] cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                    >
-                      <BellRing className="h-4 w-4 shrink-0" />
-                      <span>{t.filesConductor.ctaButton}</span>
-                    </button>
+                    <div className="relative inline-flex w-full sm:w-auto overflow-hidden rounded-xl">
+                      <SnowCap
+                        enabled={snowEnabled}
+                        level={snowLevel}
+                        variant="button"
+                        shakeSignal={snowShakeSignal}
+                        title={shakeSnowHint}
+                      />
+                      <a
+                        href={getSafeApkUrl(DOWNLOAD_LINKS.files)}
+                        download
+                        rel={APK_LINK_REL}
+                        onClick={() => onDownloadClick(t.filesConductor.name)}
+                        className="smooth-control inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:from-sky-400 hover:to-blue-500 active:scale-[0.99] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                      >
+                        <Download className="h-4 w-4 shrink-0" />
+                        <span>{t.filesConductor.ctaButton}</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
 

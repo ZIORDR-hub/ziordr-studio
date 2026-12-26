@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy, ExternalLink, Send, X } from 'lucide-react';
 import { SOCIAL_LINKS, type TranslationContent } from '../data/content';
+import { EXTERNAL_LINK_REL, getSafeExternalUrl } from '../utils/security';
 
 interface TelegramModalProps {
   open: boolean;
@@ -45,7 +46,7 @@ export function TelegramModal({ open, onClose, t }: TelegramModalProps) {
         aria-hidden="true"
       />
 
-      <div className="glass-surface relative w-full max-w-md rounded-[26px] p-6 sm:p-8 shadow-2xl">
+      <div className="relative w-full max-w-md rounded-3xl border border-slate-300 bg-white/[0.98] p-6 sm:p-8 shadow-2xl backdrop-blur-2xl dark:border-white/15 dark:bg-[#0B0F17]/95">
         <button
           type="button"
           onClick={onClose}
@@ -97,9 +98,9 @@ export function TelegramModal({ open, onClose, t }: TelegramModalProps) {
 
         <div className="mt-5 flex flex-col sm:flex-row gap-2.5">
           <a
-            href={SOCIAL_LINKS.telegram}
+            href={getSafeExternalUrl(SOCIAL_LINKS.telegram)}
             target="_blank"
-            rel="noopener noreferrer"
+            rel={EXTERNAL_LINK_REL}
             className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 transition-colors"
           >
             <span>{t.telegramModal.primaryBtn}</span>
